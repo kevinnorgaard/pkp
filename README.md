@@ -13,7 +13,7 @@ Chapter website for [uciphipsi.kevinnorgaard.com](https://uciphipsi.kevinnorgaar
 | CMS | Hygraph (GraphQL via Apollo Angular) |
 | Backend | Firebase Realtime Database + Auth |
 | Fonts | Google Fonts (Material Icons) |
-| Hosting | Namecheap cPanel (static SPA) |
+| Hosting | Vercel (static SPA) |
 
 ## Project Structure
 
@@ -53,15 +53,11 @@ npm start
 
 ## Deployment
 
-```bash
-npm run deploy
-```
-
-This builds the production bundle and rsyncs `dist/pkp-app/browser/` to the Namecheap cPanel server.
+Push to `main` and Vercel deploys it. Pull requests get a preview deployment.
 
 ## Key Configuration Notes
 
 - `environment.mode` controls the routing mode — set to `'normal'`, `'rush'`, or `'philanthropy'` to change the home page and visible nav links
 - Firebase compat imports (`@angular/fire/compat/*`) are used for Realtime Database and Auth
 - Apollo Angular connects to Hygraph CMS for dynamic content (executives, leaders, composite photo)
-- `.htaccess` handles SPA routing (all paths → `index.html`)
+- `vercel.json` handles SPA routing (all paths → `index.html`)
